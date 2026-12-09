@@ -1,0 +1,6 @@
+// name: QWERTY/Português com cedilha, Portuguese Cedilla
+
+q w e=éê r t y u=ú i=í o=óôõ p
+{pad:0.5} a=áâãà s d f g h j k l ç {pad:0.5}
+{shift:1.5} z x c=ç v b n m {del:1.5}
+{sym:1.5} ,=;:- {emoji} {space:4} .=!?¿¡…:;'" {enter:1.5}

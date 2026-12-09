@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1">
+	<title>MiniBoard dictionary editor</title>
+	<meta name="description" content="Create and edit MiniBoard dictionaries, or import them from Hunspell.">
+	<meta property="og:type" content="website">
+	<meta property="og:site_name" content="MiniBoard">
+	<meta property="og:title" content="MiniBoard dictionary editor">
+	<meta property="og:description" content="Create and edit MiniBoard dictionaries, or import them from Hunspell.">
+	<meta property="og:url" content="https://zariep.com/miniboard-repo/web/dict-editor.html">
+	<meta property="og:image" content="https://zariep.com/miniboard-repo/web/preview.jpg">
+	<meta name="twitter:card" content="summary_large_image">
+	<link rel="icon" href="favicon.ico">
+	<link rel="stylesheet" href="style.css">
+	<style>
+		header nav { align-items: center; }
+		.logo { display: inline-flex; vertical-align: middle; padding: 0; border: 0; background: none; }
+		.logo img { width: 24px; height: 24px; }
+		footer { text-align: center; font-size: .85rem; opacity: .7; padding: 1.5rem 1rem; }
+	</style>
+</head>
+
+<body>
+
+<header><nav>
+	<a href="../index.html" class="logo"><img src="favicon.ico" alt="MiniBoard home" width="24" height="24"></a>
+	<a href="../index.html">Repository</a>
+	<a href="layout-editor.html">Layout editor</a>
+	<a href="dict-editor.html" aria-current="page">Dictionary editor</a>
+</nav></header>
+
+<main>
+<div class="row">
+	<button id="new">New</button>
+	<label class="btn">Open .txt<input id="open" type="file" accept=".txt" hidden></label>
+	<input id="file" type="text" class="grow" placeholder="File name">
+	<button id="save" class="primary">Download</button>
+</div>
+
+<div class="card">
+	<input id="m-name" type="text" placeholder="// name">
+	<input id="m-author" type="text" placeholder="// author (optional)">
+	<input id="m-comment" type="text" placeholder="// comment (optional)">
+	<label><input id="emoji" type="checkbox"> Emoji dictionary (each entry: keyword emoji)</label>
+</div>
+
+<details class="card"><summary>Import from Hunspell</summary>
+	<p class="dim">Select the .dic file, plus its .aff file (needed for the right encoding and for word forms).</p>
+	<input id="hun" type="file" accept=".dic,.aff" multiple>
+	<div class="row"><label><input id="expand" type="checkbox"> Expand affixes (plurals, conjugations…)</label>
+		<label>Max words <input id="max" type="number" value="200000" min="1000" step="1000"></label></div>
+	<button id="import">Import</button> <span id="hunmsg" class="dim"></span>
+</details>
+
+<div class="row"><input id="search" type="search" class="grow" placeholder="Search in dictionary"><button id="add" class="primary" title="Add entry">+</button></div>
+<div id="count" class="dim"></div>
+<div id="list"></div>
+<div class="row"><button id="prev">‹ Prev</button><span id="pageno" class="dim"></span><button id="next">Next ›</button></div>
+
+</main>
+
+<footer>
+	<div>Project by ItsZariep, 2026</div>
+	<div>This project is Open Source, see <a href="https://github.com/ItsZariep/miniboard-repo" target="_blank" rel="noopener">Source Code</a></div>
+</footer>
+
+<script src="common.js"></script>
+<script src="dict-editor.js"></script>
+</body>
+</html>

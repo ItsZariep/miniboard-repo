@@ -1,0 +1,5 @@
+// name: Colemak/Intl
+q w f p g j l=łľĺ u=ûùúüũūůű y=ýÿŷ ;
+{pad:0.5} a=áàâäãåæāą r=ŕř s=ßśšşș t=ťţþ d=ďđð h n=ñńňņ e=èéêëẽēėę i=íìîïĩīį o=òóôöõøœōő {pad:0.5}
+{shift:1.5} z=źżž x c=çćč v b k m {del:1.5}
+{sym:1.5} ,=;:- {emoji} {space:4} .=!?¿¡…:;'" {enter:1.5}

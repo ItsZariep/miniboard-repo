@@ -1,0 +1,5 @@
+// name: QWERTY/English
+q w e r t y u i o p
+{pad:0.5} a s d f g h j k l {pad:0.5}
+{shift:1.5} z x c v b n m {del:1.5}
+{sym:1.5} ,=;:- {emoji} {space:4} .=!?¿¡…:;'" {enter:1.5}

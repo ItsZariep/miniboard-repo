@@ -1,0 +1,5 @@
+// name: QWERTY/Español, Spanish
+q w e=é r t y u=úü i=í o=ó p
+{pad:0.5} a=á s d f g h j k l ñ {pad:0.5}
+{shift:1.5} z x c v b n=ñ m {del:1.5}
+{sym:1.5} ,=;:- {emoji} {space:4} .=!?¿¡…:;'" {enter:1.5}

@@ -1,0 +1,292 @@
+:root {
+	--bg: #eee;
+	--card: #fff;
+	--text: #222;
+	--accent: #666;
+	--border: #ddd;
+	--dim: #666;
+	--green: #91a666;
+	color-scheme: light dark;
+	accent-color: var(--accent);
+}
+@media (prefers-color-scheme: dark) {
+	:root {
+		--bg: #222;
+		--card: #111;
+		--text: #eee;
+		--accent: #666;
+		--border: #333;
+		--dim: #999;
+		--green: #91a666;
+	}
+}
+
+* {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	background: var(--bg);
+	color: var(--text);
+	font: 15px/1.45 system-ui, sans-serif;
+}
+header,
+main {
+	max-width: 860px;
+	margin: auto;
+	padding: 12px 16px;
+}
+header nav {
+	display: flex;
+	gap: 16px;
+	flex-wrap: wrap;
+}
+a {
+	color: var(--text);
+	text-decoration: none;
+}
+nav a[aria-current] {
+	font-weight: 700;
+	text-decoration: underline;
+}
+
+footer a {
+	color: var(--green);
+}
+
+button,
+input,
+select,
+textarea,
+.btn {
+	font: inherit;
+	color: inherit;
+	background: var(--card);
+	border: 1px solid var(--border);
+	border-radius: 6px;
+	padding: 6px 10px;
+}
+button,
+.btn {
+	cursor: pointer;
+	display: inline-block;
+}
+button.primary {
+	background: var(--accent);
+	color: #fff;
+	border-color: var(--accent);
+}
+button:disabled {
+	opacity: 0.4;
+	cursor: default;
+}
+input[type="search"],
+input[type="text"],
+textarea {
+	width: 100%;
+}
+.row {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	flex-wrap: wrap;
+	margin: 8px 0;
+}
+.grow {
+	flex: 1;
+	min-width: 0;
+}
+.card {
+	background: var(--card);
+	border: 1px solid var(--border);
+	border-radius: 8px;
+	padding: 10px;
+	margin: 8px 0;
+}
+.dim {
+	color: var(--dim);
+	font-size: 13px;
+}
+.tabs {
+	display: flex;
+	border-bottom: 1px solid var(--border);
+}
+.tabs button {
+	border: 0;
+	background: none;
+	border-radius: 0;
+	border-bottom: 3px solid transparent;
+	padding: 8px 18px;
+}
+.tabs button[aria-selected="true"] {
+	border-bottom-color: var(--accent);
+	font-weight: 700;
+}
+summary {
+	cursor: pointer;
+	font-weight: 600;
+}
+.file {
+	display: block;
+	width: 100%;
+	text-align: left;
+	border: 0;
+	border-top: 1px solid var(--border);
+	border-radius: 0;
+	margin-top: 6px;
+}
+.meta {
+	padding: 6px 10px;
+}
+.kb {
+	background: var(--card);
+	border: 1px solid var(--border);
+	border-radius: 8px;
+	padding: 6px;
+}
+.kbrow {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	margin: 4px 0;
+}
+.keys {
+	display: flex;
+	flex: 1;
+	min-width: 0;
+}
+.key {
+	flex-basis: 0;
+	min-width: 0;
+	height: 52px;
+	margin: 0 2px;
+	padding: 0;
+	position: relative;
+	overflow: hidden;
+}
+.key.pad {
+	border-style: dashed;
+	opacity: 0.5;
+}
+.key sup {
+	position: absolute;
+	top: 8px;
+	right: 4px;
+	font-size: 11px;
+	color: var(--dim);
+}
+.tools {
+	display: flex;
+	gap: 2px;
+}
+.tools button {
+	padding: 2px 7px;
+}
+dialog {
+	background: var(--bg);
+	color: var(--text);
+	border: 1px solid var(--border);
+	border-radius: 10px;
+	width: min(420px, 94vw);
+}
+dialog::backdrop {
+	background: #0008;
+}
+
+.item {
+	display: flex;
+	gap: 6px;
+	align-items: center;
+	padding: 4px 0;
+	border-bottom: 1px solid var(--border);
+}
+.item.drag {
+	opacity: 0.5;
+}
+.handle {
+	cursor: grab;
+	touch-action: none;
+	user-select: none;
+	padding: 4px 10px;
+}
+.kb {
+	overflow-x: auto;
+}
+.kbrow {
+	min-width: calc(var(--units, 10) * 42px + 160px);
+}
+.tools {
+	flex: none;
+}
+.preview {
+	display: block;
+	width: 100%;
+	max-width: 520px;
+	margin: 8px 0;
+	border-radius: 8px;
+}
+
+@media (pointer: coarse), (max-width: 560px) {
+	button,
+	input,
+	select,
+	.btn {
+		min-height: 46px;
+		font-size: 16px;
+	}
+	input[type="checkbox"] {
+		min-height: 0;
+		width: 22px;
+		height: 22px;
+		vertical-align: middle;
+	}
+	button,
+	.btn {
+		min-width: 46px;
+		padding: 10px 14px;
+	}
+	.btn,
+	header nav a,
+	summary {
+		padding-top: 10px;
+		padding-bottom: 10px;
+	}
+	header nav a {
+		display: inline-block;
+	}
+	.key {
+		height: 60px;
+		min-width: 0;
+		padding: 0;
+		font-size: 20px;
+	}
+	.tools {
+		gap: 8px;
+	}
+	.handle {
+		padding: 10px 14px;
+		font-size: 22px;
+	}
+	.item {
+		padding: 6px 0;
+	}
+}
+
+@media (max-width: 700px) {
+	.kbrow {
+		flex-direction: column;
+		align-items: stretch;
+		gap: 4px;
+		margin-bottom: 12px;
+		min-width: calc(var(--units, 10) * 42px);
+	}
+	.keys {
+		flex: none;
+	}
+	.tools {
+		align-self: flex-start;
+		position: sticky;
+		left: 0;
+	}
+}

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1">
+	<title>MiniBoard repository</title>
+	<meta name="description" content="Browse dictionaries and layouts for MiniBoard.">
+	<meta property="og:type" content="website">
+	<meta property="og:site_name" content="MiniBoard">
+	<meta property="og:title" content="MiniBoard repository">
+	<meta property="og:description" content="Browse dictionaries and layouts for MiniBoard.">
+	<meta property="og:url" content="https://zariep.com/miniboard-repo/index.html">
+	<meta property="og:image" content="https://zariep.com/miniboard-repo/web/preview.jpg">
+	<meta name="twitter:card" content="summary_large_image">
+	<link rel="icon" href="web/favicon.ico">
+	<link rel="stylesheet" href="web/style.css">
+	<style>
+		header nav { align-items: center; }
+		.logo { display: inline-flex; vertical-align: middle; padding: 0; border: 0; background: none; }
+		.logo img { width: 24px; height: 24px; }
+		footer { text-align: center; font-size: .85rem; opacity: .7; padding: 1.5rem 1rem; }
+	</style>
+</head>
+
+<body>
+
+<header><nav>
+	<a href="index.html" class="logo"><img src="web/favicon.ico" alt="MiniBoard home" width="24" height="24"></a>
+	<a href="web/index.html" aria-current="page">Repository</a>
+	<a href="web/layout-editor.html">Layout editor</a>
+	<a href="web/dict-editor.html">Dictionary editor</a>
+</nav></header>
+
+<main>
+
+<div class="tabs" role="tablist">
+	<button role="tab" data-tab="dicts">📓 Dictionaries</button>
+	<button role="tab" data-tab="layouts">⌨️ Layouts</button>
+</div>
+
+<div class="row"><input id="search" type="search" placeholder="Search"></div>
+<div id="status" class="dim">Loading…</div>
+<div id="list"></div>
+
+</main>
+
+<footer>
+	<div>Project by ItsZariep, 2026</div>
+	<div>This project is Open Source, see <a href="https://github.com/ItsZariep/miniboard-repo" target="_blank" rel="noopener">Source Code</a></div>
+</footer>
+
+<script src="web/common.js"></script>
+<script src="web/repo.js"></script>
+</body>
+</html>
