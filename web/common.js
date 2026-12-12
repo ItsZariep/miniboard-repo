@@ -1,5 +1,6 @@
 'use strict';
 const $ = s => document.querySelector(s);
+const stripExt = n => n.replace(/\.(mdf|mlf|txt)$/i, '');
 
 // Text is never parsed as HTML
 function el(tag, props = {}, ...kids) {
@@ -40,7 +41,7 @@ function splitComments(lines) {
 const metaLines = meta => META_KEYS.filter(k => meta[k]).map(k => `// ${k}: ${meta[k]}`);
 
 function download(name, text) {
-	const a = el('a', { href: URL.createObjectURL(new Blob([text], { type: 'text/plain;charset=utf-8' })), download: name });
+	const a = el('a', { href: URL.createObjectURL(new Blob([text], { type: 'application/octet-stream' })), download: name });
 	a.click();
 	setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
@@ -54,12 +55,13 @@ const store = {
 
 // Fetch file from repo
 async function loadFromQuery() {
+
 	const url = new URLSearchParams(location.search).get('load');
 	if (!url || !new URL(url).href.startsWith('https://raw.githubusercontent.com/ItsZariep/miniboard-repo/')) return null;
 	const r = await fetch(url);
 	if (!r.ok) throw new Error('HTTP ' + r.status);
 	history.replaceState(null, '', location.pathname);
-	return { name: decodeURIComponent(url.split('/').pop()).replace(/\.txt$/, ''), text: await r.text() };
+	return { name: stripExt(decodeURIComponent(url.split('/').pop())), text: await r.text() };
 }
 
 const LABELS = { shift: '⇧', del: '⌫', enter: '⏎', sym: '?123', more: '=\\<', abc: 'ABC', emoji: '☺', space: '␣', pad: '' };

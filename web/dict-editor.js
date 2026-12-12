@@ -236,10 +236,10 @@ $('#add').onclick = () => { dropBlank(); $('#search').value = ''; entries.unshif
 $('#new').onclick = () => { if (!entries.length || confirm('Discard the current dictionary?')) load('', 'my_dictionary'); };
 $('#open').onchange = async e => {
 	const f = e.target.files[0];
-	if (f) load(await f.text(), f.name.replace(/\.txt$/, ''));
+	if (f) load(await f.text(), stripExt(f.name));
 	e.target.value = '';
 };
-$('#save').onclick = () => download(safeName($('#file').value) + '.txt', serialize());
+$('#save').onclick = () => download(safeName($('#file').value) + '.mdf', serialize());
 $('#search').oninput = () => { dropBlank(); page = 0; render(); };
 $('#prev').onclick = () => { dropBlank(); page--; render(); };
 $('#next').onclick = () => { dropBlank(); page++; render(); };

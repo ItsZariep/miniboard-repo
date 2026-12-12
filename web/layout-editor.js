@@ -130,10 +130,10 @@ function edit(r, i) {
 $('#new').onclick = () => { if (confirm('Replace the current layout with the template?')) load(TEMPLATE, 'my_qwerty'); };
 $('#open').onchange = async e => {
 	const f = e.target.files[0];
-	if (f) load(await f.text(), f.name.replace(/\.txt$/, ''));
+	if (f) load(await f.text(), stripExt(f.name));
 	e.target.value = '';
 };
-$('#save').onclick = () => download(safeName($('#file').value) + '.txt', serialize());
+$('#save').onclick = () => download(safeName($('#file').value) + '.mlf', serialize());
 $('#addrow').onclick = () => { rows.push([parseKey('a')]); render(); };
 $('#shift').onchange = render;
 $('#apply').onclick = () => load($('#src').value);
