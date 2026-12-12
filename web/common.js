@@ -54,12 +54,14 @@ const store = {
 
 // Fetch file from repo
 async function loadFromQuery() {
+	const stripExt = n => n.replace(/\.(mdf|mlf|txt)$/i, '');
+
 	const url = new URLSearchParams(location.search).get('load');
 	if (!url || !new URL(url).href.startsWith('https://raw.githubusercontent.com/ItsZariep/miniboard-repo/')) return null;
 	const r = await fetch(url);
 	if (!r.ok) throw new Error('HTTP ' + r.status);
 	history.replaceState(null, '', location.pathname);
-	return { name: decodeURIComponent(url.split('/').pop()).replace(/\.txt$/, ''), text: await r.text() };
+	return { name: stripExt(decodeURIComponent(url.split('/').pop())), text: await r.text() };
 }
 
 const LABELS = { shift: '⇧', del: '⌫', enter: '⏎', sym: '?123', more: '=\\<', abc: 'ABC', emoji: '☺', space: '␣', pad: '' };

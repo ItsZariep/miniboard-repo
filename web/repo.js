@@ -22,7 +22,7 @@ async function loadTree() {
 		if (r.status === 403 || r.status === 429) throw new Error('GitHub rate limit reached, try again later');
 		if (!r.ok) throw new Error('GitHub returned HTTP ' + r.status);
 		const list = (await r.json()).tree
-			.filter(e => e.type === 'blob' && /^(dicts|layouts)\/.+\.txt$/.test(e.path)).map(e => e.path);
+			.filter(e => e.type === 'blob' && /^(dicts\/.+\.mdf|layouts\/.+\.mlf)$/.test(e.path)).map(e => e.path);
 		store.set(KEY, JSON.stringify({ time: Date.now(), files: list }));
 		return list;
 	} catch (e) {
